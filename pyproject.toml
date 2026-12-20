@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-anomaly-detector"
+version = "2.0.0"
+description = "Flags PDFs whose first page has no real embedded text (scanned or possibly edited)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "PyMuPDF>=1.24",
+    "pytesseract>=0.3.10",
+    "opencv-python>=4.8",
+    "numpy>=1.26",
+    "tqdm>=4.66",
+    "customtkinter>=5.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyinstaller>=6.10"]
+
+[project.scripts]
+pdf-anomaly = "pdf_anomaly.ui.cli:main"
+
+[project.gui-scripts]
+pdf-anomaly-gui = "pdf_anomaly.ui.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
